@@ -18,7 +18,7 @@
 <style>
 :root{
   --bg:#EEF0F3; --surface:#FFFFFF; --surface2:#F5F6F8; --ink:#15171B; --muted:#5E6570; --line:#D9DDE3;
-  --alc:#E8A100; --brand:#D7263D; --run:#1F4FE0; --gym:#8B3FB0; --today:#D7263D; --done:#12A06A; --other:#6B7280;
+  --alc:#E8A100; --fast:#0E9F9A; --brand:#D7263D; --run:#1F4FE0; --gym:#8B3FB0; --today:#D7263D; --done:#12A06A; --other:#6B7280;
   --t-regen:#2B9A93; --t-leve:#1F4FE0; --t-ritmo:#E67700; --t-tiros:#D6336C; --t-longao:#0B3D91; --t-teste:#E03131;
   --watch:#16181C; --watch-ink:#F3F4F6; --watch-muted:#9AA1AC;
   color-scheme: light;
@@ -311,6 +311,53 @@ body.live .livebar{display:block}
 .stepper button{width:34px;height:34px;border-radius:50%;border:none;background:var(--surface2);font-size:20px;font-weight:700;line-height:1}
 .stepper b{min-width:18px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:22px}
 .day .alc{font-size:10px;margin-left:2px;vertical-align:1px}
+.alcbox{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px}
+.alcbox.on{border-color:var(--alc);background:color-mix(in srgb,var(--alc) 8%,var(--surface))}
+.alchead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.alchead b{font-weight:600}
+.alchead span{font-size:13px;color:var(--muted)}
+.alchead .tot{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;color:var(--ink)}
+.alcitem{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.alcitem:first-of-type{margin-top:8px}
+.alcitem .lb{flex:1;min-width:0}
+.alcitem .lb b{display:block;font-size:14px;font-weight:600}
+.alcitem .lb span{font-size:12px;color:var(--muted)}
+.alcitem .q{display:flex;align-items:center;gap:2px}
+.alcitem .q button{width:30px;height:30px;border-radius:50%;border:none;background:var(--surface2);font-size:18px;font-weight:700;line-height:1}
+.alcitem .q b{min-width:22px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.alcitem .k{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:16px;min-width:58px;text-align:right}
+.alcitem .x{width:30px;height:30px;border-radius:50%;border:none;background:none;color:var(--muted);font-size:18px}
+.alcadd{width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1.5px dashed var(--alc);background:transparent;font-weight:600;color:var(--ink)}
+select.txt{appearance:auto;font-size:16px}
+.qty{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.qty button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface2);font-size:24px;font-weight:700}
+.qty b{font-family:"Barlow Condensed",sans-serif;font-size:40px;min-width:50px;text-align:center}
+.aprev{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
+.skiprow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;border:1.5px dashed var(--line);color:var(--muted);font-size:14px}
+.skiprow button{border:none;background:var(--surface2);border-radius:999px;padding:7px 14px;font-weight:600;color:var(--ink)}
+.btn.danger{color:var(--t-teste);border-color:color-mix(in srgb,var(--t-teste) 40%,var(--line))}
+.alcsum .it .ik{min-width:70px}
+.fastbox{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px}
+.fastbox.live{border-color:var(--fast);background:color-mix(in srgb,var(--fast) 9%,var(--surface))}
+.fasthead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fasthead b{font-weight:600}
+.fasthead span{font-size:13px;color:var(--muted)}
+.fasthead .fastclock{font-family:"Barlow Condensed",sans-serif;font-size:34px;font-weight:700;color:var(--fast);line-height:1}
+.fastitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--line);padding:9px 0}
+.fastitem:first-of-type{margin-top:8px}
+.fastitem .lb{flex:1;min-width:0}
+.fastitem .lb b{display:block;font-size:14px;font-weight:600}
+.fastitem .lb span{font-size:12px;color:var(--muted)}
+.fastitem .hv{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;white-space:nowrap}
+.fastacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fastacts button{padding:11px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);font-weight:600;font-size:14px}
+.fastacts .go{background:var(--fast);border-color:var(--fast);color:#fff}
+.fastacts.one{grid-template-columns:1fr}
+.day .fst{font-size:10px;margin-left:1px;vertical-align:1px}
+.dtrow{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.dtrow .txt{min-width:0;padding:12px 10px;font-size:16px}
+.jdur{text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;color:var(--fast);margin-top:12px}
+.jdur.err{color:var(--t-teste);font-size:16px;font-family:inherit;font-weight:600}
 .stats .stat:last-child:nth-child(odd){grid-column:1/-1}
 .dchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .dchip{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface)}
@@ -380,6 +427,8 @@ body.live .livebar{display:block}
       <div class="chart" id="chartKm"></div>
       <div class="keys"><span>Semanas do plano</span></div>
     </div>
+    <div id="fastsum"></div>
+    <div id="alcsum"></div>
     <div id="hlist"></div>
   </section>
 
@@ -403,7 +452,7 @@ body.live .livebar{display:block}
   </section>
 
   <p class="syncnote" id="syncnote"></p>
-  <p class="syncnote" style="margin-top:2px">Versão 8 · mudar corrida de dia e bebida alcoólica</p>
+  <p class="syncnote" style="margin-top:2px">Versão 10 · jejum</p>
 </div>
 
 <div class="livebar" id="livebar" role="status">
@@ -479,6 +528,39 @@ body.live .livebar{display:block}
     <div class="acts" id="facts"></div>
     <button class="link danger" id="fdel"></button>
     <button class="link" data-close="fmodal">Cancelar</button>
+  </div>
+</div>
+
+<!-- Jejum -->
+<div class="modal" id="jmodal" aria-hidden="true">
+  <div class="scrim" data-close="jmodal"></div>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="jtitle">
+    <h3 id="jtitle">Jejum</h3>
+    <p id="jsub">Informe quando começou e quando terminou.</p>
+    <span class="field">Início</span>
+    <div class="dtrow"><input class="txt" id="jsd" type="date" aria-label="Data de início"><input class="txt" id="jst" type="time" aria-label="Hora de início"></div>
+    <span class="field">Fim</span>
+    <div class="dtrow"><input class="txt" id="jed" type="date" aria-label="Data de fim"><input class="txt" id="jet" type="time" aria-label="Hora de fim"></div>
+    <p class="hint" id="jhint">Deixe o fim em branco se o jejum ainda está em andamento.</p>
+    <div class="jdur" id="jdur"></div>
+    <div class="acts duo"><button class="btn" data-close="jmodal">Cancelar</button><button class="btn primary" id="jsave">Salvar</button></div>
+    <button class="link danger" id="jdel">Excluir jejum</button>
+  </div>
+</div>
+
+<!-- Bebida -->
+<div class="modal" id="amodal" aria-hidden="true">
+  <div class="scrim" data-close="amodal"></div>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="atitle">
+    <h3 id="atitle">Adicionar bebida</h3>
+    <p id="asub"></p>
+    <label class="field" for="asel">Bebida</label>
+    <select class="txt" id="asel"></select>
+    <span class="field">Quantidade</span>
+    <div class="qty"><button type="button" id="aminus" aria-label="Diminuir">−</button><b id="aq">1</b><button type="button" id="aplus" aria-label="Aumentar">+</button></div>
+    <p class="aprev" id="aprev"></p>
+    <div class="acts"><button class="btn primary" id="aadd">Adicionar</button></div>
+    <button class="link" data-close="amodal">Cancelar</button>
   </div>
 </div>
 
@@ -640,21 +722,21 @@ body.live .livebar{display:block}
   const parseKey=k=>{const a=k.split("-");return new Date(+a[0],+a[1]-1,+a[2])};
 
   /* ================= Estado ================= */
-  let done={}, extra={}, edits={}, active=null, meals={}, weights={}, dietOpt={}, flex={}, runAt={}, alc={};
+  let done={}, extra={}, edits={}, active=null, meals={}, weights={}, dietOpt={}, flex={}, runAt={}, alc={}, skip={}, fasts=[];
   const LS="plano-corrida-done-v1", LS2="plano-corrida-extra-v1";
   const uid=()=>Math.random().toString(36).slice(2,9);
   try{ done=JSON.parse(localStorage.getItem(LS)||"{}")||{} }catch(e){}
-  try{ const o=JSON.parse(localStorage.getItem(LS2)||"{}")||{}; extra=o.extra||{}; edits=o.edit||{}; active=o.active||null; meals=o.meals||{}; weights=o.weights||{}; dietOpt=o.dietOpt||{}; flex=o.flex||{}; runAt=o.runAt||{}; alc=o.alc||{}; }catch(e){}
+  try{ const o=JSON.parse(localStorage.getItem(LS2)||"{}")||{}; extra=o.extra||{}; edits=o.edit||{}; active=o.active||null; meals=o.meals||{}; weights=o.weights||{}; dietOpt=o.dietOpt||{}; flex=o.flex||{}; runAt=o.runAt||{}; alc=o.alc||{}; skip=o.skip||{}; fasts=Array.isArray(o.fasts)?o.fasts:[]; }catch(e){}
   function normalize(){ for(const k in extra){ (extra[k]||[]).forEach(x=>{ if(!x.u) x.u=uid(); }); } }
   normalize();
   let dbRef=null;
   const $=id=>document.getElementById(id);
   $("syncnote").textContent="Progresso salvo neste aparelho.";
-  function saveLocal(){ try{ localStorage.setItem(LS,JSON.stringify(done)); localStorage.setItem(LS2,JSON.stringify({extra,edit:edits,active,meals,weights,dietOpt,flex,runAt,alc})); }catch(e){} }
+  function saveLocal(){ try{ localStorage.setItem(LS,JSON.stringify(done)); localStorage.setItem(LS2,JSON.stringify({extra,edit:edits,active,meals,weights,dietOpt,flex,runAt,alc,skip,fasts})); }catch(e){} }
   let writing=Promise.resolve();
   function save(){
     saveLocal();
-    if(dbRef){ const snap=JSON.parse(JSON.stringify({done,extra,edit:edits,active,meals,weights,dietOpt,flex,runAt,alc})); writing=writing.then(()=>dbRef.set(snap)).catch(()=>{}); }
+    if(dbRef){ const snap=JSON.parse(JSON.stringify({done,extra,edit:edits,active,meals,weights,dietOpt,flex,runAt,alc,skip,fasts})); writing=writing.then(()=>dbRef.set(snap)).catch(()=>{}); }
   }
   async function initDb(){
     try{
@@ -668,7 +750,7 @@ body.live .livebar{display:block}
         const r=snap.data()||{};
         done=Object.assign({},done,r.done||{});
         extra=Object.assign({},extra,r.extra||{});
-        edits=Object.assign({},edits,r.edit||{}); meals=Object.assign({},meals,r.meals||{}); weights=Object.assign({},weights,r.weights||{}); dietOpt=Object.assign({},dietOpt,r.dietOpt||{}); flex=Object.assign({},flex,r.flex||{}); if(r.runAt) runAt=Object.assign({},runAt,r.runAt); alc=Object.assign({},alc,r.alc||{}); applyMoves();
+        edits=Object.assign({},edits,r.edit||{}); meals=Object.assign({},meals,r.meals||{}); weights=Object.assign({},weights,r.weights||{}); dietOpt=Object.assign({},dietOpt,r.dietOpt||{}); flex=Object.assign({},flex,r.flex||{}); if(r.runAt) runAt=Object.assign({},runAt,r.runAt); alc=Object.assign({},alc,r.alc||{}); skip=Object.assign({},skip,r.skip||{}); if(Array.isArray(r.fasts)){ const m={}; fasts.concat(r.fasts).forEach(f=>{ if(f&&f.u) m[f.u]=f; }); fasts=Object.values(m); } applyMoves();
         if(r.active!==undefined && !active) active=r.active;
         normalize(); saveLocal(); renderAll();
       }
@@ -682,7 +764,9 @@ body.live .livebar{display:block}
     KEYS.forEach(k=>{ const p=PLAN[k], s=runAt[k];
       p.run = s===undefined ? p.run0 : (s==="none" ? null : (PLAN[s]?PLAN[s].run0:null));
       p.movedFrom = (s&&s!=="none"&&s!==k) ? s : null;
-      p.movedTo = (s!==undefined && p.run0 && to[k] && to[k]!==k) ? to[k] : null; });
+      p.movedTo = (s!==undefined && p.run0 && to[k] && to[k]!==k) ? to[k] : null;
+      p.skippedRun = null;
+      if(skip[k]&&skip[k].run&&p.run){ p.skippedRun=p.run; p.run=null; } });
   }
   applyMoves();
   const srcOf=k=>{ const s=runAt[k]; return s===undefined ? (PLAN[k].run0?k:null) : (s==="none"?null:s); };
@@ -692,14 +776,31 @@ body.live .livebar{display:block}
     if(!PLAN[A]||!PLAN[B]||A===B) return false;
     if(isLive(A+":run")||isDone(A+":run")){ toast("Essa corrida já foi registrada. Desmarque o registro antes de mudar o dia."); return false; }
     if(isLive(B+":run")||isDone(B+":run")){ toast("O outro dia já tem corrida registrada."); return false; }
+    if(skip[B]&&skip[B].run){ unskipK(B,"run"); setSrc(B,null); }
     const sa=srcOf(A), sb=srcOf(B), ea=edits[A]&&edits[A].run, eb=edits[B]&&edits[B].run;
     setSrc(B,sa); setSrc(A,sb); setRunEdit(B,ea); setRunEdit(A,eb);
     applyMoves(); save(); renderAll();
     if(!silent) toast(sb?"Corridas trocadas de dia.":"Corrida movida para "+shortDate(PLAN[B].date)+".");
     return true;
   }
+  function unskipK(k,kind){ const s=Object.assign({},skip[k]); delete s[kind]; if(Object.keys(s).length) skip[k]=s; else delete skip[k]; }
+  function skipK(k,kind){ skip[k]=Object.assign({},skip[k],{[kind]:1}); }
+  const DRINKS=[
+    ["Cervejas (long neck)",[["heineken00","Heineken 0.0 · 330 ml",69,"~69"],["michelob","Michelob Ultra · 330 ml",74,"~74"],["heinekenult","Heineken Ultimate · 330 ml",97,"~97"],["heineken","Heineken tradicional · 330 ml",136,"~132–140"],["eisensession","Eisenbahn Session IPA · 355 ml",145,"~145"],["eisenipa","Eisenbahn American IPA · 355 ml",222,"~213–230"]]],
+    ["Chopp",[["chpil300","Chopp Pilsen · 300 ml",128,"~120–135"],["chpil500","Chopp Pilsen · pint 500 ml",213,"~200–225"],["chses300","Chopp Session IPA · 300 ml",133,"~125–140"],["chses500","Chopp Session IPA · pint 500 ml",223,"~210–235"],["chipa300","Chopp American IPA · 300 ml",188,"~175–200"],["chipa500","Chopp American IPA · pint 500 ml",310,"~290–330"]]],
+    ["Destilados (dose 50 ml)",[["tequila","Tequila · 50 ml",110,"~110"],["rum","Rum · 50 ml",110,"~110"],["gin","Gin · 50 ml",113,"~110–115"],["gin30","Gin · 30 ml",65,"~65"],["cachaca","Cachaça · 50 ml",115,"~115"],["vodca","Vodca · 50 ml",118,"~115–120"],["whisky","Uísque · 50 ml",118,"~115–120"],["conhaque","Conhaque · 50 ml",125,"~125"],["licor","Licor cremoso / Baileys · 50 ml",135,"~135"]]],
+    ["Vinhos e saquê",[["saque","Saquê · cálice 35 ml",50,"~50"],["vbranco","Vinho branco seco ou espumante brut · taça 125 ml",108,"~105–110"],["vtinto","Vinho tinto seco · taça 125 ml",107,"~107"],["vsuave","Vinho branco suave/doce · taça 125 ml",173,"~173"]]],
+    ["Drinques",[["gtzero","Gin tônica com tônica zero · copo",90,"~65–115"],["gtcomum","Gin tônica com tônica comum · copo",160,"~150–170"],["caipiad","Caipirinha com adoçante · copo",190,"~140–240"],["caipiac","Caipirinha com açúcar · copo",280,"~260–300"],["smirnoff","Smirnoff Ice · long neck 275 ml",240,"~240"]]],
+    ["Outros",[["generic","Outra bebida (dose genérica)",130,"~130"]]]
+  ];
+  const DR={}; DRINKS.forEach(g=>g[1].forEach(d=>DR[d[0]]={n:d[1],k:d[2],r:d[3]}));
+  const alcList=k=>{ const v=alc[k]; if(!v) return []; if(typeof v==="number") return [{d:"generic",q:v}]; return Array.isArray(v)?v.filter(i=>DR[i.d]&&i.q>0):[]; };
+  const alcKcal=l=>l.reduce((a,i)=>a+i.q*DR[i.d].k,0);
+  const alcQty=l=>l.reduce((a,i)=>a+i.q,0);
+  function setAlc(k,l){ l=l.filter(i=>i.q>0); if(l.length) alc[k]=l; else delete alc[k]; }
   const rName=k=>(edits[k]&&edits[k].run)||null;
-  const gName=k=>{ const p=PLAN[k]; return (edits[k]&&edits[k].gym)||(p&&p.gym)||null; };
+  const gName0=k=>{ const p=PLAN[k]; return (edits[k]&&edits[k].gym)||(p&&p.gym)||null; };
+  const gName=k=>(skip[k]&&skip[k].gym)?null:gName0(k);
   const pid=id=>{ const a=id.split(":"); return a[1]==="x"?{k:a[0],x:a[2]}:{k:a[0],kind:a[1]}; };
   const findX=(k,u)=>(extra[k]||[]).find(i=>i.u===u)||null;
   function getRec(id){ const q=pid(id); if(q.x) return findX(q.k,q.x); const v=done[id]; return v===true?{}:(v||null); }
@@ -761,6 +862,8 @@ body.live .livebar{display:block}
     if(p.run){
       const T=TYPES[p.run.t];
       h+=`<div class="watch" style="--c:var(${T.c})"><div class="arc"></div><p class="date">${longDate(p.date)} · semana ${p.week}</p><span class="kind">${T.n}</span><div class="big">${p.run.est?"~":""}${runMin(p.run)}<small>min</small></div><p class="title">${esc(rEd||p.run.ti)}</p>${rEd?`<p class="note" style="margin:-6px 0 12px">Programado: ${esc(p.run.ti)}. As etapas abaixo são as do plano original.</p>`:""}${stepsHTML(p.run.st)}${p.run.nt?`<p class="note">${esc(p.run.nt)}</p>`:""}${p.movedFrom?`<p class="note">↪ Treino trazido de ${longDate(PLAN[p.movedFrom].date).toLowerCase()}.</p>`:""}${(isDone(k+":run")||isLive(k+":run"))?"":`<button class="movebtn" data-move="${k}">⇄ Mudar de dia</button>`}</div>`;
+    } else if(p.skippedRun){
+      h+=`<div class="watch rest" style="--c:var(--muted)"><div class="arc"></div><p class="date">${longDate(p.date)} · semana ${p.week}</p><div class="big" style="font-size:40px">Corrida excluída</div><p class="title">${esc(rName(k)||p.skippedRun.ti)} não será feita neste dia.</p><button class="movebtn solid" data-unskip="${k}|run">Desfazer</button></div>`;
     } else if(p.movedTo){
       h+=`<div class="watch rest" style="--c:var(--t-ritmo)"><div class="arc"></div><p class="date">${longDate(p.date)} · semana ${p.week}</p><div class="big" style="font-size:40px">Corrida movida</div><p class="title">O treino deste dia foi para ${longDate(PLAN[p.movedTo].date).toLowerCase()}.</p><button class="movebtn solid" data-undo="${k}">Desfazer</button> <button class="movebtn" data-open="${p.movedTo}">Ver o treino</button></div>`;
     } else {
@@ -769,22 +872,78 @@ body.live .livebar{display:block}
     h+='<div class="checks">';
     if(p.run) h+=planRow(k+":run","Corrida",rEd||TYPES[p.run.t].n,!!rEd);
     if(g) h+=planRow(k+":gym","Musculação",g,gEd);
+    else if(skip[k]&&skip[k].gym&&gName0(k)) h+=`<div class="skiprow"><span>Musculação (${esc(gName0(k))}) excluída</span><button data-unskip="${k}|gym">Desfazer</button></div>`;
     (extra[k]||[]).forEach(x=>{
       const id=k+":x:"+x.u, X=XT[x.tp]||XT.other, st=rowTag(id);
       h+=`<div class="chkrow"><button class="chk xrow ${st.cls}" data-k="${id}"><span class="box">${tick}</span><span class="lbl"><b>${esc(x.n)}</b><span>${X.n} · adicionado</span></span>${st.tag}</button><button class="editbtn" data-xe="${id}" aria-label="Editar ${esc(x.n)}">${pencil}</button></div>`;
     });
-    { const a=alc[k]||0;
-      h+=`<div class="alcrow${a?" on":""}"><button class="alcbtn" data-alc="${k}" aria-pressed="${!!a}"><span class="box">${a?"🍺":""}</span><span class="lbl"><b>Bebida alcoólica</b><span>${a? a+" dose"+(a>1?"s":"")+" · cerca de "+(a*130)+" kcal" : "Marcar consumo neste dia"}</span></span></button>${a?`<div class="stepper"><button data-alcd="${k}|-1" aria-label="Menos uma dose">−</button><b>${a}</b><button data-alcd="${k}|1" aria-label="Mais uma dose">+</button></div>`:""}</div>`; }
+    { const l=alcList(k);
+      if(!l.length) h+=`<div class="alcrow"><button class="alcbtn" data-alcadd="${k}"><span class="box"></span><span class="lbl"><b>Bebida alcoólica</b><span>Marcar consumo neste dia</span></span></button></div>`;
+      else h+=`<div class="alcbox on"><div class="alchead"><div><b>🍺 Bebida alcoólica</b><br><span>${alcQty(l)} unidade${alcQty(l)>1?"s":""}</span></div><span class="tot">~${alcKcal(l).toLocaleString("pt-BR")} kcal</span></div>`+
+        l.map((i,n)=>`<div class="alcitem"><div class="lb"><b>${esc(DR[i.d].n)}</b><span>${DR[i.d].r} kcal cada</span></div><div class="q"><button data-alq="${k}|${n}|-1" aria-label="Menos">−</button><b>${i.q}</b><button data-alq="${k}|${n}|1" aria-label="Mais">+</button></div><div class="k">${(i.q*DR[i.d].k).toLocaleString("pt-BR")}</div><button class="x" data-alx="${k}|${n}" aria-label="Remover ${esc(DR[i.d].n)}">✕</button></div>`).join("")+
+        `<button class="alcadd" data-alcadd="${k}">+ Adicionar outra bebida</button></div>`; }
+    h+=fastDaySection(k);
     h+=`<button class="addbtn" data-add="${k}">+ Adicionar treino</button></div>`;
     if(g) h+=gymCard(k);
     return h;
   }
 
+  /* ================= Jejum ================= */
+  const fastActive=()=>fasts.find(f=>!f.e)||null;
+  const fH=ms=>{ const m=Math.max(0,Math.round(ms/60000)), h=Math.floor(m/60), r=m%60; return h? h+"h"+(r?" "+String(r).padStart(2,"0")+"min":"") : r+"min"; };
+  const fHnum=ms=>(Math.round(ms/360000)/10).toLocaleString("pt-BR",{maximumFractionDigits:1});
+  const dShort=ms=>{ const d=new Date(ms); return cap(d.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"numeric"}).replace(/\./g,""))+" "+hm(d); };
+  function fastDays(f){ const out=[]; let d=new Date(f.s); d=new Date(d.getFullYear(),d.getMonth(),d.getDate()); const end=new Date(f.e||Date.now()); for(let i=0;i<10&&d<=end;i++){ out.push(key(d)); d=addD(d,1); } return out; }
+  const fastsOn=k=>fasts.filter(f=>fastDays(f).indexOf(k)>=0).sort((a,b)=>a.s-b.s);
+  function fastItem(f){ const live=!f.e; return `<button class="fastitem" data-jedit="${f.u}"><span class="lb"><b>${dShort(f.s)} → ${live?"em andamento":dShort(f.e)}</b><span>${live?"Toque para finalizar ou editar":"Toque para editar"}</span></span><span class="hv"${live?" data-fastlive":""}>${fH((f.e||Date.now())-f.s)}</span></button>`; }
+  function fastCard(){
+    const a=fastActive();
+    if(a) return `<div class="fastbox live" style="margin-top:10px"><div class="fasthead"><div><b>⏳ Jejum em andamento</b><br><span>Desde ${dShort(a.s).toLowerCase()}</span></div><span class="fastclock" data-fastlive>${fH(Date.now()-a.s)}</span></div><div class="fastacts"><button data-jedit="${a.u}">Editar horário</button><button class="go" data-jend="${a.u}">Finalizar jejum</button></div></div>`;
+    return `<div class="fastbox" style="margin-top:10px"><div class="fasthead"><div><b>⏳ Jejum</b><br><span>Marque o início e o fim para contar as horas</span></div></div><div class="fastacts"><button data-jnew="${todayK()}">Registrar manual</button><button class="go" data-jstart="1">Iniciar agora</button></div></div>`;
+  }
+  function fastDaySection(k){
+    const l=fastsOn(k); if(!l.length) return `<div class="fastbox"><div class="fasthead"><div><b>⏳ Jejum</b><br><span>Nenhum jejum neste dia</span></div></div><div class="fastacts one"><button data-jnew="${k}">+ Registrar jejum</button></div></div>`;
+    return `<div class="fastbox${l.some(f=>!f.e)?" live":""}"><div class="fasthead"><div><b>⏳ Jejum</b><br><span>${l.length} registro${l.length>1?"s":""} neste dia</span></div></div>${l.map(fastItem).join("")}<div class="fastacts one"><button data-jnew="${k}">+ Registrar outro jejum</button></div></div>`;
+  }
+  let JU=null;
+  const toLocalInputs=ms=>{ const d=new Date(ms); return [key(d),hm(d)]; };
+  const fromInputs=(d,t)=>{ if(!d||!t) return null; const a=d.split("-"), b=t.split(":"); return new Date(+a[0],+a[1]-1,+a[2],+b[0],+b[1]).getTime(); };
+  function openFast(o){ // {u} editar | {k} novo | {end:u} finalizar
+    let f=null; JU=null;
+    if(o.u||o.end){ f=fasts.find(x=>x.u===(o.u||o.end)); if(!f) return; JU=f.u; }
+    $("jtitle").textContent = o.end ? "Finalizar jejum" : f ? "Editar jejum" : "Registrar jejum";
+    if(f){ const s=toLocalInputs(f.s); $("jsd").value=s[0]; $("jst").value=s[1];
+      const e=f.e?toLocalInputs(f.e):(o.end?toLocalInputs(Date.now()):["",""]); $("jed").value=e[0]; $("jet").value=e[1]; }
+    else { const base=o.k?parseKey(o.k):new Date(); const sd=addD(base,-1); $("jsd").value=key(sd); $("jst").value="20:00"; $("jed").value=key(base); $("jet").value="12:00"; }
+    $("jdel").style.display=f?"":"none";
+    updFast(); openM("jmodal");
+  }
+  function updFast(){
+    const s=fromInputs($("jsd").value,$("jst").value), e=fromInputs($("jed").value,$("jet").value), el=$("jdur");
+    el.classList.remove("err");
+    if(!s){ el.textContent=""; return; }
+    if(!e){ el.textContent=s<=Date.now()?"Em andamento · "+fH(Date.now()-s):""; return; }
+    if(e<=s){ el.classList.add("err"); el.textContent="O fim precisa ser depois do início."; return; }
+    if(e-s>7*864e5){ el.classList.add("err"); el.textContent="Jejum maior que 7 dias: confira as datas."; return; }
+    el.textContent=fH(e-s)+" de jejum";
+  }
+  function saveFast(){
+    const s=fromInputs($("jsd").value,$("jst").value), e=fromInputs($("jed").value,$("jet").value);
+    if(!s){ toast("Informe a data e a hora de início."); return; }
+    if(e&&(e<=s||e-s>7*864e5)){ updFast(); return; }
+    if(!e&&s>Date.now()){ toast("O início não pode estar no futuro."); return; }
+    if(!e){ const a=fastActive(); if(a&&a.u!==JU){ toast("Já existe um jejum em andamento. Finalize ele primeiro."); return; } }
+    if(JU){ fasts=fasts.map(f=>f.u===JU?Object.assign({},f,{s,e:e||null}):f); }
+    else fasts=fasts.concat([{u:uid(),s,e:e||null}]);
+    closeM("jmodal"); save(); renderAll(); toast(e?"Jejum salvo: "+fH(e-s)+".":"Jejum em andamento.");
+  }
+  function startFast(){ if(fastActive()){ toast("Já existe um jejum em andamento."); return; } fasts=fasts.concat([{u:uid(),s:Date.now(),e:null}]); save(); renderAll(); toast("Jejum iniciado às "+hm(new Date())+"."); }
+
   /* ================= Hoje ================= */
   const todayK=()=>key(new Date());
   function renderToday(){
     const tk=todayK();
-    $("todayBox").innerHTML=flexCard().replace('<div class="sectionlbl">Desafio diário</div>','')+'<div style="height:12px"></div>'+dayCard(tk)+(PLAN[tk]?dietToday():"");
+    $("todayBox").innerHTML=flexCard().replace('<div class="sectionlbl">Desafio diário</div>','')+fastCard()+'<div style="height:12px"></div>'+dayCard(tk)+(PLAN[tk]?dietToday():"");
     let d=addD(new Date(),1); if(d<PLAN_START) d=new Date(PLAN_START);
     let nk=null; for(let i=0;i<120;i++){ const k=key(addD(d,i)); if(PLAN[k]&&PLAN[k].run){nk=k;break} }
     if(nk){ const p=PLAN[nk],T=TYPES[p.run.t];
@@ -808,7 +967,7 @@ body.live .livebar{display:block}
       if(!p){ h+=`<div class="day out"><span class="dn">${dd}</span></div>`; continue; }
       const g=gName(k), rOk=isDone(k+":run"), gOk=isDone(k+":gym"), nx=(extra[k]||[]).length;
       const all=(p.run||g)&&(!p.run||rOk)&&(!g||gOk), live=!!active&&active.id.indexOf(k+":")===0;
-      let inner=`<span class="dn">${dd}${alc[k]?'<span class="alc">🍺</span>':""}</span>`;
+      let inner=`<span class="dn">${dd}${alcList(k).length?'<span class="alc">🍺</span>':""}${fastsOn(k).length?'<span class="fst">⏳</span>':""}</span>`;
       if(p.run){ const T=TYPES[p.run.t]; inner+=`<span class="rb${rOk?" ok":""}${p.run.sug?" sug":""}" style="--c:var(${T.c})">${T.ab} ${p.run.est?(p.dow===6?"10k":"5k"):runMin(p.run)+"'"}</span>`; }
       if(g) inner+=`<span class="gb${gOk?" ok":""}"></span>`;
       if(nx) inner+=`<span class="xb">+${nx}</span>`;
@@ -858,7 +1017,14 @@ body.live .livebar{display:block}
       `<div class="stat" style="--c:var(--gym)"><span>Tempo de musculação</span><b>${fDur(gm)}</b><em>${gn} treino${gn===1?"":"s"}</em></div>`+
       `<div class="stat" style="--c:var(--done)"><span>Total treinado</span><b>${fDur(rm+gm+om)}</b><em>${list.length} sessões</em></div>`+
       `<div class="stat" style="--c:var(--brand)"><span>Dias com 30 flexões</span><b>${Object.keys(flex).filter(inPeriod2).length}</b><em>${Object.keys(flex).filter(inPeriod2).length*30} flexões · sequência de ${flexStreak()} dias</em></div>`+
-      (()=>{ const ks=Object.keys(alc).filter(inPeriod2), ds=ks.reduce((a,k)=>a+alc[k],0); return `<div class="stat" style="--c:var(--alc)"><span>Dias com bebida alcoólica</span><b>${ks.length}</b><em>${ds} dose${ds===1?"":"s"} · cerca de ${(ds*130).toLocaleString("pt-BR")} kcal</em></div>`; })();
+      (()=>{ const ks=Object.keys(alc).filter(k=>inPeriod2(k)&&alcList(k).length); let q=0,kc=0; ks.forEach(k=>{ const l=alcList(k); q+=alcQty(l); kc+=alcKcal(l); }); return `<div class="stat" style="--c:var(--alc)"><span>Bebida alcoólica</span><b>${kc.toLocaleString("pt-BR")}<small>kcal</small></b><em>${ks.length} dia${ks.length===1?"":"s"} · ${q} unidade${q===1?"":"s"}</em></div>`; })();
+    { const tot={}; Object.keys(alc).filter(inPeriod2).forEach(k=>alcList(k).forEach(i=>{ tot[i.d]=(tot[i.d]||0)+i.q; }));
+      const ids=Object.keys(tot).sort((a,b)=>tot[b]*DR[b].k-tot[a]*DR[a].k);
+      { const fl=fasts.filter(f=>f.e&&inPeriod2(key(new Date(f.s)))).sort((a,b)=>b.s-a.s);
+        const tot=fl.reduce((a,f)=>a+(f.e-f.s),0), mx=fl.reduce((a,f)=>Math.max(a,f.e-f.s),0);
+        $("stats").insertAdjacentHTML("beforeend",`<div class="stat" style="--c:var(--fast)"><span>Jejum</span><b>${fHnum(tot)}<small>h</small></b><em>${fl.length} jejum${fl.length===1?"":"s"}${fl.length?" · média "+fH(tot/fl.length)+" · maior "+fH(mx):""}</em></div>`);
+        $("fastsum").innerHTML = fl.length ? `<div class="card"><h3>Jejuns no período</h3><div class="items">${fl.map(f=>`<div class="it"><div><b>${dShort(f.s)} → ${dShort(f.e)}</b><span>${fastDays(f).length>1?"atravessou "+fastDays(f).length+" dias":"no mesmo dia"}</span></div><div class="ig"></div><div class="ik" style="color:var(--fast)">${fH(f.e-f.s)}</div></div>`).join("")}<div class="it"><div><b>Total</b></div><div class="ig"></div><div class="ik"><b>${fHnum(tot)} h</b></div></div></div></div>` : ""; }
+      $("alcsum").innerHTML = ids.length ? `<div class="card alcsum"><h3>Bebidas no período</h3><div class="items">${ids.map(d=>`<div class="it"><div><b>${esc(DR[d].n)}</b><span>${DR[d].r} kcal cada</span></div><div class="ig">${tot[d]}×</div><div class="ik">${(tot[d]*DR[d].k).toLocaleString("pt-BR")} kcal</div></div>`).join("")}<div class="it"><div><b>Total</b></div><div class="ig">${ids.reduce((a,d)=>a+tot[d],0)}×</div><div class="ik"><b>${ids.reduce((a,d)=>a+tot[d]*DR[d].k,0).toLocaleString("pt-BR")} kcal</b></div></div></div></div>` : ""; }
     // gráficos por semana (sempre o plano todo)
     const W=[]; for(let w=1;w<=TOTALW;w++) W.push({r:0,g:0,km:0});
     all.forEach(s=>{ const p=PLAN[s.k]; if(!p) return; const o=W[p.week-1];
@@ -890,13 +1056,14 @@ body.live .livebar{display:block}
   }
   function renderStatic(){
     $("paceList").innerHTML=PACES.map(x=>`<div class="pace" style="--c:var(${TYPES[x[0]].c})"><i></i><div><b>${x[1]}</b><span>${x[2]}</span></div><em>${x[3]}</em></div>`).join("");
-    $("legend").innerHTML=Object.values(TYPES).map(T=>`<span style="--c:var(${T.c})"><i></i>${T.n}</span>`).join("")+'<span style="--c:var(--gym)"><i></i>Musculação</span>';
+    $("legend").innerHTML=Object.values(TYPES).map(T=>`<span style="--c:var(${T.c})"><i></i>${T.n}</span>`).join("")+'<span style="--c:var(--gym)"><i></i>Musculação</span><span>🍺 Bebida</span><span>⏳ Jejum</span>';
     const rows=[["Segunda","Peito e tríceps","Rodagem ou ritmo"],["Terça","Costas e bíceps","—"],["Quarta","Perna completo","Tiros"],["Quinta","Ombro","Regenerativo"],["Sexta","Costas/bíceps ou peito/tríceps (alterna)","—"],["Sábado","Descanso","Longão"],["Domingo","Descanso","Descanso"]];
     $("gymWeek").innerHTML=rows.map(r=>`<div class="dn">${r[0]}</div><div>${r[1]}<br><span class="sub">Corrida: ${r[2]}</span></div>`).join("");
   }
 
   /* ================= Barra ao vivo + notificação ================= */
   function renderLive(){
+    { const a=fastActive(); if(a) document.querySelectorAll("[data-fastlive]").forEach(e=>e.textContent=fH(Date.now()-a.s)); }
     document.body.classList.toggle("live",!!active);
     if(!active) return;
     const el=Date.now()-active.s, long=el>3*3600e3;
@@ -1008,6 +1175,21 @@ body.live .livebar{display:block}
     $("fchips").innerHTML=list.map(x=>`<button type="button" class="chipb${x===v?" on":""}" data-chip="${esc(x)}">${esc(x)}</button>`).join("");
     $("ftype").innerHTML=Object.keys(XT).map(t=>`<button type="button" class="chipb${t===F.tp?" on":""}" data-tp="${t}">${XT[t].n}</button>`).join("");
   }
+  let AK=null, AQTY=1;
+  function openAlc(k){
+    AK=k; AQTY=1;
+    $("asub").textContent=longDate(parseKey(k));
+    $("asel").innerHTML=DRINKS.map(g=>`<optgroup label="${esc(g[0])}">${g[1].map(d=>`<option value="${d[0]}">${esc(d[1])} (${d[3]} kcal)</option>`).join("")}</optgroup>`).join("");
+    $("asel").value=(openAlc.last&&DR[openAlc.last])?openAlc.last:"heineken";
+    updAlc(); openM("amodal");
+  }
+  function updAlc(){ $("aq").textContent=AQTY; const d=DR[$("asel").value]; $("aprev").textContent=d?AQTY+" × "+d.r+" kcal = cerca de "+(AQTY*d.k).toLocaleString("pt-BR")+" kcal":""; }
+  function addAlc(){
+    if(!AK) return; const d=$("asel").value; if(!DR[d]) return;
+    const l=alcList(AK).map(i=>Object.assign({},i)), f=l.find(i=>i.d===d);
+    if(f) f.q=Math.min(99,f.q+AQTY); else l.push({d,q:AQTY});
+    setAlc(AK,l); openAlc.last=d; closeM("amodal"); save(); renderAll();
+  }
   let MV=null;
   function openMove(k){
     const p=PLAN[k]; if(!p||!p.run) return; MV=k;
@@ -1029,7 +1211,8 @@ body.live .livebar{display:block}
     $("fsub").textContent="Muda só o treino de "+longDate(p.date)+".";
     $("fname").value=q.kind==="run"?(rName(q.k)||p.run.ti):gName(q.k);
     $("ftypewrap").style.display="none";
-    $("facts").className="acts"; $("facts").innerHTML='<button class="btn primary" data-fact="save">Salvar</button>';
+    const canSkip=!isDone(id)&&!isLive(id);
+    $("facts").className="acts"; $("facts").innerHTML='<button class="btn primary" data-fact="save">Salvar</button>'+(canSkip?'<button class="btn danger" data-fact="skip">Excluir este treino do dia</button>':'');
     const ed=!!(edits[q.k]&&edits[q.k][q.kind]); $("fdel").textContent="Voltar ao programado"; $("fdel").style.display=ed?"":"none";
     renderF(); $("fname").classList.remove("err"); openM("fmodal");
   }
@@ -1052,6 +1235,7 @@ body.live .livebar{display:block}
   }
   function fAct(a){
     if(!F) return;
+    if(a==="skip"&&F.mode==="plan"){ const k=F.k, kind=F.kind; skipK(k,kind); closeM("fmodal"); applyMoves(); save(); renderAll(); toast((kind==="run"?"Corrida":"Musculação")+" excluída deste dia."); return; }
     const name=$("fname").value.trim(); if(!name){ $("fname").classList.add("err"); $("fname").focus(); return; }
     if(F.mode==="plan"){
       const p=PLAN[F.k], orig=F.kind==="run"?p.run.ti:p.gym, e=Object.assign({},edits[F.k]);
@@ -1343,8 +1527,14 @@ body.live .livebar{display:block}
     const mv=t.closest("[data-move]"); if(mv){ openMove(mv.dataset.move); return; }
     const mt=t.closest("[data-mto]"); if(mt){ doMove(mt.dataset.mto); return; }
     const un=t.closest("[data-undo]"); if(un){ const k=un.dataset.undo, p=PLAN[k]; if(p&&p.movedTo) moveRun(p.movedTo,k,true)&&toast("Mudança desfeita."); return; }
-    const al=t.closest("[data-alc]"); if(al){ const k=al.dataset.alc; if(alc[k]) delete alc[k]; else alc[k]=1; save(); renderAll(); return; }
-    const ald=t.closest("[data-alcd]"); if(ald){ const s=ald.dataset.alcd.split("|"), n=(alc[s[0]]||0)+(+s[1]); if(n<1) delete alc[s[0]]; else alc[s[0]]=Math.min(n,30); save(); renderAll(); return; }
+    if(t.closest("[data-jstart]")){ startFast(); return; }
+    const jn=t.closest("[data-jnew]"); if(jn){ openFast({k:jn.dataset.jnew}); return; }
+    const je=t.closest("[data-jedit]"); if(je){ const f=fasts.find(x=>x.u===je.dataset.jedit); openFast(f&&!f.e?{end:f.u}:{u:je.dataset.jedit}); return; }
+    const jd=t.closest("[data-jend]"); if(jd){ openFast({end:jd.dataset.jend}); return; }
+    const aa=t.closest("[data-alcadd]"); if(aa){ openAlc(aa.dataset.alcadd); return; }
+    const aq=t.closest("[data-alq]"); if(aq){ const s=aq.dataset.alq.split("|"), l=alcList(s[0]).map(i=>Object.assign({},i)), i=l[+s[1]]; if(i){ i.q=Math.max(0,Math.min(99,i.q+(+s[2]))); setAlc(s[0],l); save(); renderAll(); } return; }
+    const ax=t.closest("[data-alx]"); if(ax){ const s=ax.dataset.alx.split("|"), l=alcList(s[0]).filter((_,n)=>n!==+s[1]); setAlc(s[0],l); save(); renderAll(); return; }
+    const us=t.closest("[data-unskip]"); if(us){ const s=us.dataset.unskip.split("|"); unskipK(s[0],s[1]); applyMoves(); save(); renderAll(); toast("Treino restaurado."); return; }
     const exb=t.closest("[data-ex]"); if(exb){ openEx(exb.dataset.ex,exb.dataset.sets,exb.dataset.rest); return; }
     const ml=t.closest("[data-meal]"); if(ml){ const tk=todayK(), m=ml.dataset.meal, d=Object.assign({},meals[tk]); if(d[m]) delete d[m]; else d[m]=true; if(Object.keys(d).length) meals[tk]=d; else delete meals[tk]; save(); renderAll(); return; }
     const op=t.closest("[data-opt]"); if(op){ const s=op.dataset.opt.split("|"); dietOpt[s[0]]=+s[1]; save(); renderAll(); return; }
@@ -1367,6 +1557,8 @@ body.live .livebar{display:block}
     else if($("smodal").classList.contains("open")) closeM("smodal");
     else if($("emodal").classList.contains("open")) closeM("emodal");
     else if($("mmodal").classList.contains("open")) closeM("mmodal");
+    else if($("amodal").classList.contains("open")) closeM("amodal");
+    else if($("jmodal").classList.contains("open")) closeM("jmodal");
     else closeSheet();
   });
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
@@ -1380,6 +1572,10 @@ body.live .livebar{display:block}
   window.addEventListener("hashchange",fromNotif);
   if("serviceWorker" in navigator){ navigator.serviceWorker.addEventListener("message",e=>{ if(e.data&&e.data.type==="finalizar"&&active) openFinish(); }); }
 
+  ["jsd","jst","jed","jet"].forEach(id=>$(id).addEventListener("input",updFast));
+  $("jsave").onclick=saveFast;
+  $("jdel").onclick=()=>{ if(!JU) return; if(!confirm("Excluir este jejum?")) return; fasts=fasts.filter(f=>f.u!==JU); JU=null; closeM("jmodal"); save(); renderAll(); toast("Jejum excluído."); };
+  $("asel").onchange=updAlc; $("aminus").onclick=()=>{ AQTY=Math.max(1,AQTY-1); updAlc(); }; $("aplus").onclick=()=>{ AQTY=Math.min(99,AQTY+1); updAlc(); }; $("aadd").onclick=addAlc;
   $("mgo").onclick=()=>{ const v=$("mdate").value; if(!v||!PLAN[v]){ $("mdate").classList.add("err"); return; } doMove(v); };
   $("mundo").onclick=()=>{ if(!MV) return; const p=PLAN[MV]; if(p&&p.movedFrom){ const k=MV; if(moveRun(k,p.movedFrom,true)){ toast("Mudança desfeita."); closeM("mmodal"); if(openK===k) openSheet(p.movedFrom); } } };
   applyTheme(); renderStatic(); renderAll(); initDb(); fromNotif(); requestAnimationFrame(animLoop);
