@@ -1,0 +1,32 @@
+name: Lembretes Meu Treino
+
+on:
+  schedule:
+    - cron: "0 10 * * *"    # 07:00 em Brasília (na quarta, lembrete de pesagem)
+    - cron: "0 16 * * *"    # 13:00 em Brasília
+    - cron: "30 22 * * *"   # 19:30 em Brasília
+  workflow_dispatch:         # botão para testar na aba Actions
+
+jobs:
+  lembrete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar notificação
+        env:
+          TOPICO: meu-treino-lg-5232c856
+          APP: https://grizottifava-glitch.github.io/meu-treino/
+          AGENDA: ${{ github.event.schedule }}
+        run: |
+          case "$AGENDA" in
+            "0 10 * * *")  T="Bom dia!";             TAG="sunny";         M="Confira o treino de hoje e registre o jejum e a bebida de ontem no Meu Treino." ;;
+            "0 16 * * *")  T="Lembrete da tarde";    TAG="runner";        M="Já registrou o treino? Atualize também o jejum e a bebida no Meu Treino." ;;
+            "30 22 * * *") T="Fechamento do dia";    TAG="crescent_moon"; M="Registre os treinos feitos, o jejum e a bebida alcoólica de hoje no Meu Treino." ;;
+            *)             T="Teste do lembrete";    TAG="white_check_mark"; M="Se você recebeu esta mensagem, os lembretes estão funcionando." ;;
+          esac
+          if [ "$AGENDA" = "0 10 * * *" ] && [ "$(TZ=America/Sao_Paulo date +%u)" = "3" ]; then
+            T="Bom dia! Dia de pesagem"; TAG="balance_scale"
+            M="Hoje é quarta: pese-se em jejum, depois de ir ao banheiro, e registre o peso no Meu Treino. Confira também o treino do dia."
+          fi
+          curl -s -H "Content-Type: application/json" \
+            -d "{\"topic\":\"$TOPICO\",\"title\":\"$T\",\"message\":\"$M\",\"click\":\"$APP\",\"tags\":[\"$TAG\"]}" \
+            https://ntfy.sh/
